@@ -56,12 +56,42 @@ section{padding:2.5rem 0;border-top:1px solid var(--line)}
 .social a:hover span{color:var(--accent);text-decoration:underline}
 .social svg{width:1.5rem;height:1.5rem;flex:none;color:var(--accent)}
 footer{padding:2rem 0 3rem;color:var(--muted);font-size:.92rem}
+#cb{position:fixed;right:0;bottom:0;padding:1rem;padding-bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:.6rem;pointer-events:none}
+#cb>*{pointer-events:auto}
+#cbBtn{font:inherit;font-weight:500;background:var(--accent);color:var(--bg);border:2px solid var(--ink);border-radius:2rem;padding:.7rem 1.1rem;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+#cbBox{width:min(22rem,calc(100vw - 2rem));max-height:min(33rem,72vh);display:none;flex-direction:column;background:var(--surface);border:2px solid var(--ink);border-radius:1rem;box-shadow:6px 6px 0 var(--accent);overflow:hidden}
+#cbBox.open{display:flex}
+.cbh{padding:.7rem 1rem;border-bottom:1px solid var(--line)}
+.cbh b{font-family:var(--head);font-size:1.05rem}
+.cbh small{display:block;color:var(--muted);font-size:.78rem;line-height:1.35}
+#cbLog{flex:1;overflow-y:auto;padding:.8rem;display:flex;flex-direction:column;gap:.5rem;font-size:.95rem}
+.m{padding:.5rem .8rem;border-radius:.8rem;max-width:90%;line-height:1.45}
+.m.b{background:var(--accent-soft);align-self:flex-start}
+.m.u{background:var(--accent);color:var(--bg);align-self:flex-end}
+#cbChips{display:flex;flex-wrap:wrap;gap:.4rem;padding:0 .8rem .6rem}
+#cbForm{display:flex;gap:.4rem;padding:.6rem;border-top:1px solid var(--line)}
+#cbIn{flex:1;min-width:0;font:inherit;padding:.5rem .7rem;border:1.5px solid var(--line);border-radius:.6rem;background:var(--bg);color:var(--ink)}
+#cbSend{font:inherit;font-weight:500;padding:.5rem .9rem;border:0;border-radius:.6rem;background:var(--accent);color:var(--bg);cursor:pointer}
+.fl{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.post{display:flex;flex-direction:column;gap:.5rem;align-items:flex-start}
+.post .meta{font-size:.82rem;color:var(--muted)}
+.post .kind{font-weight:500;color:var(--ok)}
+.post details{width:100%}
+.post details p{white-space:pre-line;margin:.5rem 0 0}
+.post summary{cursor:pointer;color:var(--accent);font-weight:500}
+.pbtn{font:inherit;font-weight:500;color:var(--accent);background:none;border:1.5px solid var(--accent);border-radius:.6rem;padding:.35rem .8rem;cursor:pointer;text-decoration:none;display:inline-block}
+.empty{color:var(--muted)}
+#adm{margin-bottom:1rem}
+#adm label{display:block;margin:.7rem 0 .2rem;font-weight:500}
+#adm input[type=text],#adm input[type=password],#adm textarea{width:100%;font:inherit;padding:.5rem .7rem;border:1.5px solid var(--line);border-radius:.6rem;background:var(--bg);color:var(--ink)}
+#adm .btns{margin-top:.9rem}
+#aMsg{min-height:1.5em;margin:.7rem 0 0;color:var(--muted)}
 @media(prefers-reduced-motion:reduce){.hit{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<nav aria-label="Sections"><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Sections"><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#blog">Blog</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 
 <header class="hero">
 <div>
@@ -97,6 +127,23 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.92rem}
 <article class="card"><span class="status">Live project</span><h3>Titanic Survival Predictor</h3><p>A deep learning app that predicts whether a passenger would survive the Titanic. Built on about one million rows, with label and one-hot encoding, scaling and a Keras neural network (64 and 32 neuron hidden layers) with early stopping. It reached around 85% validation accuracy and is deployed on Streamlit Cloud.</p><div class="tags"><span class="tag">TensorFlow / Keras</span><span class="tag">scikit-learn</span><span class="tag">Pandas</span><span class="tag">Streamlit</span></div><p><a href="https://titanic-passenger-survival-chance-using-deep-learning-5sctk4zx.streamlit.app/">Live demo</a> &nbsp;|&nbsp; <a href="https://github.com/asimshaikh0730-beep/Titanic-Passenger-Survival-Chance-Using-Deep-Learning">View on GitHub</a></p></article>
 <article class="card"><span class="status">Edit me</span><h3>NLP or deep learning project</h3><p>Add your best earlier project here, such as text classification, sentiment analysis or an image model, with accuracy numbers.</p><div class="tags"><span class="tag">NLP</span><span class="tag">Deep learning</span></div><p><a href="#contact">GitHub link here</a></p></article>
 </div>
+</section>
+
+<section id="blog">
+<h2>Blog and resources</h2>
+<p style="max-width:40rem;color:var(--muted);margin:-.5rem 0 1rem">Daily notes on what I’m learning, plus PDFs you can download.</p>
+<div id="adm" class="card" hidden>
+<h3>Admin: publish a post</h3>
+<p class="empty">Only you can publish. It needs your GitHub token.</p>
+<label for="aTok">GitHub token</label><input id="aTok" type="password" autocomplete="off">
+<label for="aTit">Title</label><input id="aTit" type="text">
+<label for="aTxt">Blog text, or a short description for the PDF</label><textarea id="aTxt" rows="5"></textarea>
+<label for="aPdf">PDF file (leave empty to publish a blog post)</label><input id="aPdf" type="file" accept="application/pdf">
+<div class="btns"><button class="pbtn" id="aGo" type="button">Publish</button><button class="pbtn" id="aClr" type="button">Forget token</button></div>
+<p id="aMsg" role="status"></p>
+</div>
+<div class="fl" id="fl" role="group" aria-label="Filter posts"></div>
+<div class="grid" id="posts"></div>
 </section>
 
 <section id="about">
@@ -139,6 +186,129 @@ Object.keys(Q).forEach(function(q){
   c.setAttribute('aria-pressed','false');c.onclick=function(){show(q)};chips.appendChild(c);
 });
 show(Object.keys(Q)[0]);
+</script>
+<div id="cb">
+<div id="cbBox" role="dialog" aria-label="Chat about Asim">
+<div class="cbh"><b>Ask about Asim</b><small>Answers come from a fixed list of facts on this page, not an AI model.</small></div>
+<div id="cbLog" aria-live="polite"></div>
+<div id="cbChips"></div>
+<form id="cbForm" autocomplete="off"><input id="cbIn" type="text" placeholder="Ask about skills, projects..." aria-label="Your question"><button id="cbSend" type="submit">Send</button></form>
+</div>
+<button id="cbBtn" type="button" aria-expanded="false">💬 Chat with Asim’s bot</button>
+</div>
+<script>
+var KB=[
+{k:"who identity introduce yourself person background intro kaun naam hello hi hey",t:"Asim is Mohammad Asim, a Gen AI aspirant who completed his degree at Anjuman-I-Islam’s Kalsekar Technical Campus (AIKTC). He builds with Python, machine learning, NLP and deep learning, and is now learning LLM systems like RAG and fine-tuning."},
+{k:"skills skill tech technologies stack know knowledge languages programming python sql javascript machine learning ml nlp deep dl tensorflow keras",t:"Asim’s skills: Python, SQL and JavaScript for programming; machine learning with scikit-learn; NLP; deep learning with TensorFlow and Keras. He is also learning RAG, vector databases and LoRA/QLoRA fine-tuning."},
+{k:"learning currently now studying course mern anudeep foundation full stack rag fine tuning lora qlora llm llms vector",t:"Right now Asim is learning LLM systems (RAG and fine-tuning). On 30 November 2026 he also joined Anudeep Foundation for a 3-month job-training course in MERN Full Stack with AI."},
+{k:"projects project built work portfolio demo live made created",t:"Asim has two live projects: the Smart Company Assistant (an HR assistant using RAG and tool calling) and the Titanic Survival Predictor (a Keras neural network, about 85% validation accuracy). Both have Live demo and GitHub links in the Projects section."},
+{k:"rag retrieval smart company assistant hr gemini chroma agent tool tools guardrails docker fastapi",t:"The Smart Company Assistant answers HR policy questions for a fictional company. It retrieves policy chunks with Chroma, uses Gemini with tool calling to check and apply for leave, and cites its source files. It also has guardrails, an evaluation script, a FastAPI service and a Dockerfile."},
+{k:"titanic survival predictor neural network ann keras accuracy streamlit passenger",t:"The Titanic Survival Predictor is a Keras neural network (hidden layers of 64 and 32 neurons) trained on about one million rows, with encoding, scaling and early stopping. It reached around 85% validation accuracy and is deployed on Streamlit Cloud."},
+{k:"education degree college university study studied aiktc kalsekar graduate graduation anjuman",t:"Asim completed his degree at Anjuman-I-Islam’s Kalsekar Technical Campus (AIKTC)."},
+{k:"contact email mail reach linkedin github instagram insta social connect",t:"You can reach Asim at sahikhasim9080@gmail.com, on GitHub (asimshaikh0730-beep), on LinkedIn (Mohammad Asim) or on Instagram (@asim.gen.ai). The links are in the Contact section."},
+{k:"job hiring hire opportunity opportunities looking available role career fresher internship",t:"Asim is looking for opportunities where he can build and learn on real Gen AI products. Email or LinkedIn is the best way to reach him."},
+{k:"food eat dish cuisine meal favourite biryani mutton tikka",t:"Asim’s favourite foods are biryani and mutton tikka."},
+{k:"colour color colours colors olive green black",t:"Asim’s favourite colours are olive green and black."},
+{k:"hobby hobbies interest interests free time fun enjoy sport sports play cricket volleyball game",t:"Asim plays sports in his free time, especially cricket and volleyball."},
+{k:"language languages speak speaks tongue mother hindi english talk",t:"Asim’s mother tongue is Hindi, and he also speaks English well."},
+{k:"height tall hair appearance look looks color colour black",t:"Asim is 5 feet 8 inches tall and has black hair."},
+{k:"blog blogs post posts pdf pdfs article articles resources content write writes daily",t:"Asim shares what he learns in the Blog and resources section: daily blog posts and PDFs."}
+];
+var STOP="the is of and to in his he a an are do does what tell me about asim mohammad your you can has have it for how".split(" ");
+function tk(s){return s.toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(function(w){return w.length>1&&STOP.indexOf(w)<0}).map(function(w){return w.replace(/s$/,"")})}
+KB.forEach(function(e){e.ks=tk(e.k);e.ts=tk(e.t)});
+function answer(q){
+  var w=tk(q);if(!w.length)return KB[0].t;
+  var best=-1,top=0;
+  KB.forEach(function(e,i){var s=0;w.forEach(function(x){if(e.ks.indexOf(x)>=0)s+=2;else if(e.ts.indexOf(x)>=0)s+=1});if(s>top){top=s;best=i}});
+  return best<0?"I only know what Asim has added about himself. Try asking about his skills, projects, education, what he is learning, or how to contact him.":KB[best].t;
+}
+var box=document.getElementById("cbBox"),btn=document.getElementById("cbBtn"),log=document.getElementById("cbLog"),inp=document.getElementById("cbIn"),cc=document.getElementById("cbChips");
+function add(t,c){var d=document.createElement("div");d.className="m "+c;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight}
+function ask(q){q=q.trim();if(!q)return;add(q,"u");setTimeout(function(){add(answer(q),"b")},300)}
+btn.onclick=function(){var o=box.classList.toggle("open");btn.setAttribute("aria-expanded",o);if(o&&!log.children.length)add("Hi! I’m Asim’s portfolio bot. Ask me about his skills, projects or background.","b");if(o)inp.focus()};
+document.getElementById("cbForm").onsubmit=function(e){e.preventDefault();ask(inp.value);inp.value=""};
+["Who is Asim?","What are his skills?","Show his projects","What are his hobbies?","How to contact him?"].forEach(function(q){var c=document.createElement("button");c.type="button";c.className="chip";c.textContent=q;c.onclick=function(){ask(q)};cc.appendChild(c)});
+</script>
+<script>
+var OWNER="asimshaikh0730-beep",REPO=OWNER+".github.io",BR="main",API="https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/";
+var POSTS=[{type:"blog",title:"Starting my daily learning log",date:"2026-11-30",body:"Today I joined a 3-month MERN Full Stack with AI course while I continue learning RAG and fine-tuning.\n\nI will share what I learn here, along with PDFs."}];
+var TL={blog:"Blog",pdf:"PDF"},cur="all",adm=false;
+function $(i){return document.getElementById(i)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+function lnk(txt,href){var a=el("a","pbtn",txt);a.href=href;a.target="_blank";a.rel="noopener";return a}
+function msg(t){$("aMsg").textContent=t}
+function b64(s){return btoa(unescape(encodeURIComponent(s)))}
+function unb64(s){return decodeURIComponent(escape(atob(s.replace(/\s/g,""))))}
+async function gh(path,method,body){
+  var r=await fetch(API+path+(method?"":"?ref="+BR),{method:method||"GET",headers:{Authorization:"Bearer "+$("aTok").value.trim(),Accept:"application/vnd.github+json"},body:body?JSON.stringify(body):undefined});
+  if(r.status===404)return null;
+  if(!r.ok)throw new Error(r.status===401?"Token not accepted. Check it.":r.status===403?"Token has no permission for this repository.":"GitHub error "+r.status);
+  return r.json();
+}
+async function loadFile(){var f=await gh("posts.json");return f?{list:JSON.parse(unb64(f.content)),sha:f.sha}:{list:POSTS.slice(),sha:null}}
+async function save(list,sha,m){
+  var b={message:m,content:b64(JSON.stringify(list,null,1)),branch:BR};if(sha)b.sha=sha;
+  if(!(await gh("posts.json","PUT",b)))throw new Error("Repository not found.");
+}
+function draw(){
+  pl=$("posts");pl.innerHTML="";
+  var list=POSTS.filter(function(p){return cur==="all"||p.type===cur}).sort(function(a,b){return a.date<b.date?1:-1});
+  if(!list.length){pl.appendChild(el("p","empty","Nothing here yet. Check back soon."));return}
+  list.forEach(function(p){
+    var c=el("article","card post"),m=el("div","meta");
+    m.appendChild(el("span","kind",TL[p.type]||"Post"));
+    m.appendChild(document.createTextNode(" \u00b7 "+new Date(p.date+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})));
+    c.appendChild(m);c.appendChild(el("h3","",p.title));
+    if(p.type==="pdf"){if(p.desc)c.appendChild(el("p","",p.desc));c.appendChild(lnk("Open PDF",p.url))}
+    else{var d=document.createElement("details");d.appendChild(el("summary","","Read post"));d.appendChild(el("p","",p.body));c.appendChild(d)}
+    if(adm){var x=el("button","pbtn","Delete");x.type="button";x.onclick=function(){del(p)};c.appendChild(x)}
+    pl.appendChild(c);
+  });
+}
+async function del(p){
+  if(!$("aTok").value.trim()){msg("Paste your GitHub token first.");return}
+  if(!confirm("Delete this post?"))return;
+  try{
+    var cf=await loadFile(),i=cf.list.findIndex(function(x){return x.title===p.title&&x.date===p.date&&x.url===p.url});
+    if(i<0)throw new Error("Post not found.");
+    if(p.url){var f=await gh(p.url);if(f)await gh(p.url,"DELETE",{message:"Delete PDF",sha:f.sha,branch:BR})}
+    cf.list.splice(i,1);await save(cf.list,cf.sha,"Delete post");POSTS=cf.list;draw();msg("Deleted. The live site updates in 1 to 2 minutes.");
+  }catch(e){msg("Failed: "+e.message)}
+}
+$("aGo").onclick=async function(){
+  var tok=$("aTok").value.trim(),tit=$("aTit").value.trim(),txt=$("aTxt").value.trim(),f=$("aPdf").files[0];
+  if(!tok){msg("Paste your GitHub token first.");return}
+  if(!tit){msg("Add a title.");return}
+  if(!f&&!txt){msg("Write the blog text, or choose a PDF.");return}
+  if(f&&f.size>20*1024*1024){msg("The PDF must be under 20 MB.");return}
+  this.disabled=true;msg("Publishing...");
+  try{
+    try{localStorage.setItem("gt",tok)}catch(e){}
+    var cf=await loadFile(),post={type:f?"pdf":"blog",title:tit,date:new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10)};
+    if(f){
+      var name="pdfs/"+Date.now()+"-"+(f.name.replace(/[^a-z0-9.]+/gi,"-").toLowerCase()||"file.pdf");
+      var data=await new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(r.result.split(",")[1])};r.onerror=no;r.readAsDataURL(f)});
+      if(!(await gh(name,"PUT",{message:"Add PDF: "+tit,content:data,branch:BR})))throw new Error("Repository not found.");
+      post.url=name;if(txt)post.desc=txt;
+    }else post.body=txt;
+    cf.list.push(post);await save(cf.list,cf.sha,"Add post: "+tit);
+    POSTS=cf.list;draw();msg("Published! Everyone will see it in 1 to 2 minutes.");
+    $("aTit").value="";$("aTxt").value="";$("aPdf").value="";
+  }catch(e){msg("Failed: "+e.message)}
+  this.disabled=false;
+};
+$("aClr").onclick=function(){try{localStorage.removeItem("gt")}catch(e){}$("aTok").value="";msg("Token removed from this browser.")};
+function sync(){
+  adm=location.hash==="#admin";$("adm").hidden=!adm;
+  if(adm){try{$("aTok").value=localStorage.getItem("gt")||""}catch(e){}$("adm").scrollIntoView()}
+  draw();
+}
+var fl=$("fl"),pl=$("posts");
+["all","blog","pdf"].forEach(function(t){var b=el("button","chip",t==="all"?"All":TL[t]+"s");b.type="button";b.setAttribute("aria-pressed",t===cur);b.onclick=function(){cur=t;[].forEach.call(fl.children,function(x){x.setAttribute("aria-pressed",x===b)});draw()};fl.appendChild(b)});
+window.addEventListener("hashchange",sync);
+sync();
+fetch("posts.json?"+Date.now()).then(function(r){return r.ok?r.json():null}).then(function(d){if(Array.isArray(d)){POSTS=d;draw()}}).catch(function(){});
 </script>
 </body>
 </html>
