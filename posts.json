@@ -1,0 +1,14 @@
+[
+ {
+  "type": "blog",
+  "title": "Starting my daily learning log",
+  "date": "2026-11-30",
+  "body": "Today I joined a 3-month MERN Full Stack with AI course while I continue learning RAG and fine-tuning.\n\nI will share what I learn here, along with PDFs."
+ },
+ {
+  "type": "pdf",
+  "title": "Roadmap.pdf",
+  "date": "2026-11-30",
+  "url": "pdfs/1795998834174-rnn-interview-notes-lectures-4-5.pdf"
+ }
+]
